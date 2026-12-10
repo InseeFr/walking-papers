@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.3.0](https://gitlab.insee.fr/filiere-enquete/concevoir-traiter/applications/concevoir/questionnaire-papier-ui/-/tags/1.3.0) - 2026-12-09
+
+### Added
+
+- Add new accessibility declaration page
+- Add footer component
+- Add new env variable for accessibility page : `VITE_CONTACT_EMAIL`
+
 ## [1.2.1](https://gitlab.insee.fr/filiere-enquete/concevoir-traiter/applications/concevoir/questionnaire-papier-ui/-/tags/1.2.1) - 2026-12-03
 
 ### Fixed

@@ -4,16 +4,15 @@ import type { QueryClient } from '@tanstack/react-query'
 import { Outlet, createRootRouteWithContext } from '@tanstack/react-router'
 import { TanStackRouterDevtools } from '@tanstack/react-router-devtools'
 
-import Header from '@/components/Header'
+import { Layout } from '@/components/Layout.tsx'
 import ErrorPage from '@/features/errorPage/ErrorPage'
 
 const RootComponent = memo(() => {
   return (
-    <>
-      <Header />
+    <Layout>
       <Outlet />
       <TanStackRouterDevtools />
-    </>
+    </Layout>
   )
 })
 

@@ -10,6 +10,8 @@ export default function ArrowLeftIcon({
       height={height}
       viewBox="0 -960 960 960"
       width={width}
+      aria-hidden="true"
+      focusable="false"
       {...props}
     >
       <path d="M560-240 320-480l240-240 56 56-184 184 184 184-56 56Z" />

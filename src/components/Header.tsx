@@ -11,12 +11,6 @@ export default function Header() {
         <span className="font-bold text-xl text-white">
           {t('common.appName')}
         </span>
-        <span className="text-white italic text-sm">
-          {t('common.version', {
-            appVersion: import.meta.env.APP_VERSION,
-            lunaticVersion: import.meta.env.LUNATIC_VERSION.replace('^', ''),
-          })}
-        </span>
       </div>
       <div className="flex flex-col items-start">
         <SaveAndExitButton />

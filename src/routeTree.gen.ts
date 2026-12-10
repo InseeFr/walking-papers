@@ -9,9 +9,15 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as AccessibilityRouteImport } from './routes/accessibility'
 import { Route as InterrogationsInterrogationIdRouteImport } from './routes/interrogations/$interrogationId'
 import { Route as VisualizeIndexRouteImport } from './routes/visualize/index'
 
+const AccessibilityRoute = AccessibilityRouteImport.update({
+  id: '/accessibility',
+  path: '/accessibility',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const InterrogationsInterrogationIdRoute =
   InterrogationsInterrogationIdRouteImport.update({
     id: '/interrogations/$interrogationId',
@@ -25,33 +31,49 @@ const VisualizeIndexRoute = VisualizeIndexRouteImport.update({
 } as any)
 
 export interface FileRoutesByFullPath {
+  '/accessibility': typeof AccessibilityRoute
   '/interrogations/$interrogationId': typeof InterrogationsInterrogationIdRoute
   '/visualize/': typeof VisualizeIndexRoute
 }
 export interface FileRoutesByTo {
+  '/accessibility': typeof AccessibilityRoute
   '/interrogations/$interrogationId': typeof InterrogationsInterrogationIdRoute
   '/visualize': typeof VisualizeIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
+  '/accessibility': typeof AccessibilityRoute
   '/interrogations/$interrogationId': typeof InterrogationsInterrogationIdRoute
   '/visualize/': typeof VisualizeIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/interrogations/$interrogationId' | '/visualize/'
+  fullPaths:
+    '/accessibility' | '/interrogations/$interrogationId' | '/visualize/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/interrogations/$interrogationId' | '/visualize'
-  id: '__root__' | '/interrogations/$interrogationId' | '/visualize/'
+  to: '/accessibility' | '/interrogations/$interrogationId' | '/visualize'
+  id:
+    | '__root__'
+    | '/accessibility'
+    | '/interrogations/$interrogationId'
+    | '/visualize/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
+  AccessibilityRoute: typeof AccessibilityRoute
   InterrogationsInterrogationIdRoute: typeof InterrogationsInterrogationIdRoute
   VisualizeIndexRoute: typeof VisualizeIndexRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/accessibility': {
+      id: '/accessibility'
+      path: '/accessibility'
+      fullPath: '/accessibility'
+      preLoaderRoute: typeof AccessibilityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/interrogations/$interrogationId': {
       id: '/interrogations/$interrogationId'
       path: '/interrogations/$interrogationId'
@@ -70,6 +92,7 @@ declare module '@tanstack/react-router' {
 }
 
 const rootRouteChildren: RootRouteChildren = {
+  AccessibilityRoute: AccessibilityRoute,
   InterrogationsInterrogationIdRoute: InterrogationsInterrogationIdRoute,
   VisualizeIndexRoute: VisualizeIndexRoute,
 }
