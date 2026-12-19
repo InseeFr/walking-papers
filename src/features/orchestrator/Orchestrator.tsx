@@ -24,6 +24,7 @@ import { useInterrogation } from './hooks/useInterrogation'
 import { useNavigation } from './hooks/useNavigation'
 import { useAddPreLogoutAction } from './hooks/usePreLogoutAction'
 import { useUpdateEffect } from './hooks/useUpdateEffect'
+import { slotComponents } from './slotComponents'
 import {
   computeInterrogation,
   trimCollectedData,
@@ -191,6 +192,7 @@ export default function Orchestrator(props: OrchestratorProps) {
             <>
               <LunaticComponents
                 components={components}
+                slots={slotComponents}
                 autoFocusKey={pageTag}
               />
               <div className="p-6">

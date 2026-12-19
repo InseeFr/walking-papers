@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Enable uncheck functionality when clicking on an already checked radio option.
+
+### Changed
+
+- Update nginx/nginx-unprivileged version
+
 ## [1.3.0](https://gitlab.insee.fr/filiere-enquete/concevoir-traiter/applications/concevoir/questionnaire-papier-ui/-/tags/1.3.0) - 2026-12-09
 
 ### Added
